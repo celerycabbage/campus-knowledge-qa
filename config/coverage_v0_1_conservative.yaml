@@ -1,0 +1,19 @@
+{
+  "version": "coverage_v0.1-conservative",
+  "direct": {
+    "min_top1_score": 0.70,
+    "min_top1_top2_margin": 0.10,
+    "min_query_signal_coverage": 0.0,
+    "min_same_category_ratio": 0.0,
+    "min_candidates": 2
+  },
+  "related": {
+    "min_top1_score": 0.66
+  },
+  "metadata": {
+    "retriever": "BAAI/bge-small-zh-v1.5",
+    "score_type": "cosine_similarity",
+    "profile": "conservative",
+    "status": "offline_candidate_not_service_integrated"
+  }
+}

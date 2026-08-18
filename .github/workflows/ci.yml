@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests eval scripts
+      - name: Frontend syntax
+        run: node --check web/app.js
+      - name: Test
+        env:
+          QA_LLM_RISK_MODE: "off"
+          QA_LLM_FALLBACK_ENABLED: "false"
+          QA_LLM_SMALL_TALK_ENABLED: "false"
+        run: pytest --cov=campus_ai_algorithm.campus_qa --cov-report=term-missing --cov-fail-under=70
+      - name: Validate knowledge base
+        run: python scripts/validate_knowledge_base.py
+      - name: Validate deterministic stress set
+        run: |
+          python eval/build_stress_set.py
+          git diff --exit-code -- eval/campus_qa_stress.jsonl
+      - name: API smoke load test
+        env:
+          QA_LLM_RISK_MODE: "off"
+          QA_LLM_FALLBACK_ENABLED: "false"
+          QA_LLM_SMALL_TALK_ENABLED: "false"
+        run: |
+          python -m uvicorn campus_knowledge_qa.api:app --host 127.0.0.1 --port 8011 > /tmp/campus-qa.log 2>&1 &
+          server_pid=$!
+          trap 'kill $server_pid' EXIT
+          sleep 2
+          python scripts/load_test.py --base-url http://127.0.0.1:8011 --requests 30 --concurrency 5 --max-p95-ms 1000
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t campus-knowledge-qa:ci .

@@ -1,0 +1,23 @@
+services:
+  campus-qa:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      QA_RETRIEVAL_MODE: ${QA_RETRIEVAL_MODE:-hybrid}
+      QA_HYBRID_ADAPTIVE: ${QA_HYBRID_ADAPTIVE:-false}
+      QA_ENVIRONMENT: ${QA_ENVIRONMENT:-test}
+      QA_LLM_RISK_MODE: ${QA_LLM_RISK_MODE:-off}
+      QA_LLM_FALLBACK_ENABLED: ${QA_LLM_FALLBACK_ENABLED:-false}
+      QA_LLM_SMALL_TALK_ENABLED: ${QA_LLM_SMALL_TALK_ENABLED:-false}
+      CAMPUS_QA_LLM_API_KEY: ${CAMPUS_QA_LLM_API_KEY:-}
+      CAMPUS_QA_LLM_BASE_URL: ${CAMPUS_QA_LLM_BASE_URL:-}
+      CAMPUS_QA_LLM_MODEL: ${CAMPUS_QA_LLM_MODEL:-}
+    volumes:
+      - hf-cache:/app/.hf_cache
+      - index-cache:/app/.index_cache
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
+  index-cache:

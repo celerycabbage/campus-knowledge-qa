@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="校园规章、办事流程与生活服务知识问答">
+  <title>校园知识问答</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/workflow.css">
+  <link rel="stylesheet" href="/assets/enhancements.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="校园知识问答首页">
+        <span class="brand-mark" aria-hidden="true">知</span>
+        <span><strong>校园知识问答</strong><small>Campus Knowledge</small></span>
+      </a>
+      <span id="serviceStatus" class="status" data-state="checking" role="status" aria-live="polite">
+        <i></i><span id="serviceStatusText">正在检查服务</span>
+      </span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">校园事务 · 即问即答</div>
+      <h1>校园里的问题，<br><em>在这里找到答案。</em></h1>
+      <p>涵盖校园卡、图书馆、教务、宿舍与办事流程。基于合成演示知识库，以混合检索、风险策略和受控模型生成回答。</p>
+    </section>
+
+    <section class="qa-card" aria-labelledby="qa-title">
+      <div class="card-head">
+        <div><span class="step">01</span><h2 id="qa-title">输入你的问题</h2></div>
+        <button id="clearButton" class="text-button" type="button">清空</button>
+      </div>
+      <form id="questionForm">
+        <label class="sr-only" for="questionInput">校园问题</label>
+        <textarea id="questionInput" rows="3" maxlength="500" placeholder="例如：校园卡丢了怎么办？" required></textarea>
+        <div class="composer-foot">
+          <span id="counter">0 / 500</span>
+          <button id="submitButton" class="submit" type="submit"><span>查询答案</span><b aria-hidden="true">↗</b></button>
+        </div>
+      </form>
+
+      <div class="suggestions" aria-label="常见问题">
+        <span>你可以问</span>
+        <button type="button">校园卡丢了怎么办？</button>
+        <button type="button">图书馆周末开放吗？</button>
+        <button type="button">宿舍停电应该联系谁？</button>
+      </div>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="result-label"><span class="step">02</span><span id="resultTitle">回答结果</span></div>
+        <div id="loading" class="loading" hidden aria-live="polite"><i></i><i></i><i></i><span id="loadingText">正在准备问题</span></div>
+        <div id="answerWrap" hidden>
+          <div id="answerStatus" class="answer-status" data-tone="neutral"></div>
+          <p id="answerText" class="answer"></p>
+          <div id="meta" class="meta">
+            <span id="confidence"></span>
+            <span id="risk"></span>
+            <span id="latency" hidden></span>
+          </div>
+          <div id="workflowActions" class="workflow-actions" hidden></div>
+          <details id="sourcesPanel">
+            <summary id="sourcesSummary">参考依据</summary>
+            <div id="sources" class="source-list"></div>
+          </details>
+          <details id="tracePanel" class="trace-panel">
+            <summary>查看处理过程</summary>
+            <ol id="workflowTrace" class="trace-list"></ol>
+            <dl id="traceMeta" class="trace-meta"></dl>
+          </details>
+        </div>
+        <div id="errorWrap" class="error" hidden>
+          <strong>暂时无法获取答案</strong>
+          <p id="errorText">请确认服务已启动，然后重试。</p>
+          <button id="retryButton" class="retry-button" type="button" hidden>重新查询</button>
+        </div>
+      </section>
+    </section>
+
+    <footer><span>独立知识服务</span><span>答案仅供参考，重要事项请以学校官方通知为准</span></footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

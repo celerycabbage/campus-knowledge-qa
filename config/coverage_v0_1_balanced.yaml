@@ -1,0 +1,24 @@
+{
+  "version": "coverage_v0.1-balanced",
+  "direct": {
+    "min_top1_score": 0.70,
+    "min_top1_top2_margin": 0.08,
+    "min_query_signal_coverage": 0.0,
+    "min_same_category_ratio": 0.0,
+    "min_candidates": 2,
+    "canonical_override_min_margin": 0.03,
+    "canonical_override_min_bigram_recall": 0.60
+  },
+  "related": {
+    "min_top1_score": 0.62
+  },
+  "metadata": {
+    "retriever": "BAAI/bge-small-zh-v1.5",
+    "score_type": "cosine_similarity",
+    "profile": "balanced",
+    "status": "demo_candidate_kb778_holdout_validated",
+    "holdout_direct_precision": 0.915663,
+    "holdout_c_no_coverage_recall": 0.58011,
+    "holdout_c_false_direct_rate": 0.016575
+  }
+}

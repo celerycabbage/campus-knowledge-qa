@@ -1,0 +1,35 @@
+.workflow-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.workflow-button {
+  padding: 9px 15px;
+  border: 1px solid var(--blue);
+  border-radius: 2px;
+  color: white;
+  background: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workflow-button:hover {
+  background: #1748b2;
+}
+
+.workflow-button.secondary {
+  color: var(--muted);
+  border-color: #cfd2d8;
+  background: #fff;
+}
+
+.workflow-button.secondary:hover {
+  color: var(--blue);
+  border-color: #9bb6ed;
+}
+
+.workflow-button:disabled {
+  opacity: .55;
+  cursor: wait;
+}

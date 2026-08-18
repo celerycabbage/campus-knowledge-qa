@@ -1,0 +1,18 @@
+{
+  "requests": 200,
+  "concurrency": 20,
+  "success_rate": 1.0,
+  "throughput_rps": 208.58,
+  "latency_ms": {
+    "mean": 92.71,
+    "p50": 91.89,
+    "p95": 113.48,
+    "p99": 119.36
+  },
+  "actions": {
+    "emergency_redirect": 33,
+    "refuse": 33,
+    "tool_result": 134
+  },
+  "errors": {}
+}

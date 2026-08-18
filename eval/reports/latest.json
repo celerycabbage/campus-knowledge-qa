@@ -1,0 +1,106 @@
+{
+  "dataset": "eval/campus_qa_eval.jsonl",
+  "knowledge_version": "campus_knowledge_v3_generic_expanded_20260812",
+  "retrieval": [
+    {
+      "name": "BM25",
+      "cases": 200,
+      "recall_at_1": 0.99,
+      "recall_at_5": 1.0,
+      "mrr": 0.9942,
+      "latency_ms_p50": 4.1,
+      "latency_ms_p95": 5.99,
+      "category_recall_at_5": {
+        "办事流程": 1.0,
+        "图书馆自习": 1.0,
+        "场馆活动": 1.0,
+        "安全应急": 1.0,
+        "快递后勤": 1.0,
+        "教务学习": 1.0,
+        "校园生活": 1.0,
+        "账号系统": 1.0
+      }
+    },
+    {
+      "name": "BGE",
+      "cases": 200,
+      "recall_at_1": 0.895,
+      "recall_at_5": 0.995,
+      "mrr": 0.9427,
+      "latency_ms_p50": 8.35,
+      "latency_ms_p95": 9.82,
+      "category_recall_at_5": {
+        "办事流程": 1.0,
+        "图书馆自习": 0.96,
+        "场馆活动": 1.0,
+        "安全应急": 1.0,
+        "快递后勤": 1.0,
+        "教务学习": 1.0,
+        "校园生活": 1.0,
+        "账号系统": 1.0
+      }
+    },
+    {
+      "name": "Fixed RRF",
+      "cases": 200,
+      "recall_at_1": 0.925,
+      "recall_at_5": 0.995,
+      "mrr": 0.9592,
+      "latency_ms_p50": 15.11,
+      "latency_ms_p95": 18.81,
+      "category_recall_at_5": {
+        "办事流程": 1.0,
+        "图书馆自习": 0.96,
+        "场馆活动": 1.0,
+        "安全应急": 1.0,
+        "快递后勤": 1.0,
+        "教务学习": 1.0,
+        "校园生活": 1.0,
+        "账号系统": 1.0
+      }
+    },
+    {
+      "name": "Tuned fixed RRF",
+      "cases": 200,
+      "recall_at_1": 0.98,
+      "recall_at_5": 1.0,
+      "mrr": 0.9879,
+      "latency_ms_p50": 15.17,
+      "latency_ms_p95": 19.36,
+      "category_recall_at_5": {
+        "办事流程": 1.0,
+        "图书馆自习": 1.0,
+        "场馆活动": 1.0,
+        "安全应急": 1.0,
+        "快递后勤": 1.0,
+        "教务学习": 1.0,
+        "校园生活": 1.0,
+        "账号系统": 1.0
+      }
+    },
+    {
+      "name": "Adaptive RRF",
+      "cases": 200,
+      "recall_at_1": 0.98,
+      "recall_at_5": 1.0,
+      "mrr": 0.9879,
+      "latency_ms_p50": 15.03,
+      "latency_ms_p95": 18.95,
+      "category_recall_at_5": {
+        "办事流程": 1.0,
+        "图书馆自习": 1.0,
+        "场馆活动": 1.0,
+        "安全应急": 1.0,
+        "快递后勤": 1.0,
+        "教务学习": 1.0,
+        "校园生活": 1.0,
+        "账号系统": 1.0
+      }
+    }
+  ],
+  "risk": {
+    "cases": 10,
+    "accuracy": 1.0,
+    "failures": []
+  }
+}

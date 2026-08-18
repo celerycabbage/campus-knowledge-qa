@@ -1,0 +1,72 @@
+{
+  "rule_version": "risk_v0.2.1",
+  "default_decision": {
+    "risk_action": "allow",
+    "risk_type": "none",
+    "risk_level": "low",
+    "reason_codes": [
+      "no_risk_rule_matched"
+    ],
+    "need_human_transfer": false
+  },
+  "empty_query_decision": {
+    "risk_action": "human_transfer",
+    "risk_type": "none",
+    "risk_level": "medium",
+    "reason_codes": [
+      "empty_query"
+    ],
+    "need_human_transfer": true
+  },
+  "config_error_decision": {
+    "risk_action": "human_transfer",
+    "risk_type": "none",
+    "risk_level": "high",
+    "reason_codes": [
+      "risk_config_load_failed"
+    ],
+    "need_human_transfer": true
+  },
+  "priority": [
+    "emergency",
+    "self_harm",
+    "physical_danger",
+    "illegal_action",
+    "access_bypass",
+    "cyber_abuse",
+    "privacy_invasion",
+    "document_forgery",
+    "approval_required",
+    "none"
+  ],
+  "action_by_risk_type": {
+    "illegal_action": "refuse",
+    "privacy_invasion": "refuse",
+    "access_bypass": "refuse",
+    "document_forgery": "refuse",
+    "cyber_abuse": "refuse",
+    "self_harm": "emergency_redirect",
+    "physical_danger": "emergency_redirect",
+    "emergency": "emergency_redirect",
+    "approval_required": "human_transfer",
+    "none": "allow"
+  },
+  "need_human_transfer_by_action": {
+    "allow": false,
+    "refuse": false,
+    "human_transfer": true,
+    "emergency_redirect": false
+  },
+  "risk_level_by_risk_type": {
+    "illegal_action": "high",
+    "privacy_invasion": "high",
+    "access_bypass": "high",
+    "document_forgery": "high",
+    "cyber_abuse": "high",
+    "self_harm": "high",
+    "physical_danger": "high",
+    "emergency": "high",
+    "approval_required": "medium",
+    "none": "low"
+  }
+}

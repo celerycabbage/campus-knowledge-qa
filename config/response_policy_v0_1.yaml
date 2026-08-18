@@ -1,0 +1,67 @@
+{
+  "policy_version": "response_v0.1",
+  "action_priority": [
+    "emergency_redirect",
+    "refuse",
+    "human_transfer",
+    "no_answer",
+    "no_answer_with_reference",
+    "related_only",
+    "best_effort_answer",
+    "direct_answer"
+  ],
+  "risk_override_actions": [
+    "emergency_redirect",
+    "refuse",
+    "human_transfer"
+  ],
+  "reason_codes": [
+    "knowledge_policy_blocked",
+    "fail_closed"
+  ],
+  "governance": {
+    "QA_POLICY_VERSION": {"default": "response_v0.1"},
+    "QA_POLICY_FAIL_CLOSED": {
+      "default": true,
+      "desc": "内部异常时是否安全降级为 human_transfer（true=不冒险作答）"
+    },
+    "QA_POLICY_TIMEOUT_MS": {
+      "default": 0,
+      "desc": "0=不限时；>0 时请求级超时到点降级为 human_transfer"
+    },
+    "QA_KB_PATH": {
+      "default": null,
+      "desc": "standard_knowledge.jsonl 绝对路径；初始化脚本默认使用私有仓库内经过审核的固定版本。"
+    },
+    "QA_KB_SIDECAR_PATH": {
+      "default": null,
+      "desc": "KnowledgePolicy sidecar（JSONL）路径；缺省时 KGAdapter 走 default_policy（test→reference_only, prod→fail_closed）。"
+    },
+    "QA_KB_VERSION": {
+      "default": null,
+      "desc": "覆盖 kb_version；null 时读 KG 首行 metadata.kb_version。"
+    },
+    "QA_COVERAGE_PROFILE": {
+      "default": "conservative",
+      "desc": "demo 使用 balanced 阈值和核心问法覆盖；production 候选保持 conservative。"
+    },
+    "QA_NO_ANSWER_REFERENCE_MIN_SCORE": {
+      "default": 0.55,
+      "desc": "低于 related 阈值但不低于该分数时，仅对 allow/test_allow 展示 Top1 低置信参考。"
+    }
+  },
+  "query_risk_guard": {
+    "always_on": true,
+    "note": "QueryRiskGuard 永远在 BGE 检索之前运行；高风险 query 直接被拦截（refuse/emergency_redirect/human_transfer）。"
+  },
+  "cross_module_dependency": {
+    "coverage_score_scale": "cosine_similarity",
+    "required_retrieval_mode": "bge_only",
+    "enforced_at": "campus_qa_api._normalize_retrieval_mode",
+    "note": "CoverageGate 阈值按 BGE 余弦分标定；前端不能选择检索器，运行时唯一链路为 bge_only。新版 KG 缺失或无版本时 fail-closed。"
+  },
+  "metadata": {
+    "status": "declarative_spec_v0_1_api_verified",
+    "note": "优先级与话术模板当前落在 response_policy.py 常量中；本文件为冻结契约/参照，后续可切换为代码读取。"
+  }
+}

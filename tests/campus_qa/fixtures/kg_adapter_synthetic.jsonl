@@ -1,0 +1,6 @@
+{"knowledge_id":"KB_SYN_001","一级分类":"校园生活","二级分类":"校园卡","标准问题":"校园卡如何补办？","标准答案":"携带证件到服务窗口办理。","检索文本":"校园卡补办需要携带证件到服务窗口办理。","source_reference":"synthetic student service manual","is_virtual":false}
+{"id":"KB_SYN_002","category":"账号系统","subcategory":"登录","canonical_question":"统一认证登录失败怎么办？","answer":"先刷新页面，仍失败则记录错误码并转人工。","source":"synthetic account support note","is_virtual":true}
+{"knowledge_id":"KB_SYN_003","一级分类":"办事流程","二级分类":"证明材料","标准问题":"证明材料如何申请？","标准答案":"通过线上流程提交申请。"}
+{"knowledge_id":"KB_SYN_004","一级分类":"测试分类","二级分类":"缺失策略","标准问题":"没有 sidecar 时怎么处理？","标准答案":"应进入安全默认策略。"}
+{"knowledge_id":"KB_SYN_005","一级分类":"测试分类","二级分类":"未核验","标准问题":"未核验 allow 怎么处理？","标准答案":"不能直接回答。"}
+{"knowledge_id":"KB_SYN_006","一级分类":"测试分类","二级分类":"缺答案","标准问题":"缺少答案怎么办？"}
